@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SkyCast - a responsive weather dashboard built with HTML, CSS and JavaScript." />
+  <title>SkyCast | Weather Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <h1 class="logo">Sky<span>Cast</span></h1>
+      <form id="search-form" class="search" autocomplete="off">
+        <input id="city-input" type="text" placeholder="Search city..." required />
+        <button type="submit">Search</button>
+        <button type="button" id="locate-btn" title="Use my location">📍</button>
+      </form>
+    </header>
+
+    <ul id="suggestions" class="suggestions hidden"></ul>
+    <p id="message" class="message hidden"></p>
+    <div id="loader" class="loader hidden"></div>
+
+    <section id="current" class="card current hidden">
+      <div class="current-main">
+        <h2 id="place">--</h2>
+        <p id="local-date" class="muted">--</p>
+        <div class="temp-row">
+          <span id="icon" class="icon">☀️</span>
+          <span id="temp" class="temp">--°</span>
+        </div>
+        <p id="condition" class="condition">--</p>
+      </div>
+      <div class="details">
+        <div class="detail"><span class="muted">Feels like</span><strong id="feels">--</strong></div>
+        <div class="detail"><span class="muted">Humidity</span><strong id="humidity">--</strong></div>
+        <div class="detail"><span class="muted">Wind</span><strong id="wind">--</strong></div>
+        <div class="detail"><span class="muted">Rain chance</span><strong id="rain">--</strong></div>
+      </div>
+    </section>
+
+    <section id="forecast-section" class="hidden">
+      <div class="section-head">
+        <h3>7-Day Forecast</h3>
+        <button id="unit-btn" class="unit-btn">Switch to °F</button>
+      </div>
+      <div id="forecast" class="forecast"></div>
+    </section>
+
+    <footer class="footer">
+      Data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
